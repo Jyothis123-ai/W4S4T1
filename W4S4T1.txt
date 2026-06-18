@@ -1,0 +1,518 @@
+db.students.insertMany([
+{
+student_id:1,
+name:"Saran",
+department:"CSE",
+city:"Bangalore",
+cgpa:8.5,
+age:21,
+gender:"Male"
+},
+{
+student_id:2,
+name:"Priya",
+department:"ECE",
+city:"Hyderabad",
+cgpa:9.0,
+age:22,
+gender:"Female"
+},
+{
+student_id:3,
+name:"Rahul",
+department:"CSE",
+city:"Chennai",
+cgpa:7.8,
+age:21,
+gender:"Male"
+},
+{
+student_id:4,
+name:"Deepa",
+department:"EEE",
+city:"Bangalore",
+cgpa:8.9,
+age:22,
+gender:"Female"
+},
+{
+student_id:5,
+name:"Anjali",
+department:"ECE",
+city:"Pune",
+cgpa:8.2,
+age:20,
+gender:"Female"
+},
+{
+student_id:6,
+name:"Kumar",
+department:"Mechanical",
+city:"Hyderabad",
+cgpa:7.5,
+age:23,
+gender:"Male"
+},
+{
+student_id:7,
+name:"Sneha",
+department:"CSE",
+city:"Bangalore",
+cgpa:9.1,
+age:21,
+gender:"Female"
+},
+{
+student_id:8,
+name:"Varun",
+department:"Civil",
+city:"Chennai",
+cgpa:8.0,
+age:22,
+gender:"Male"
+},
+{
+student_id:9,
+name:"Charan",
+department:"Mechanical",
+city:"Pune",
+cgpa:7.2,
+age:23,
+gender:"Male"
+},
+{
+student_id:10,
+name:"Harsha",
+department:"CSE",
+city:"Hyderabad",
+cgpa:8.7,
+age:21,
+gender:"Male"
+}
+]);
+
+db.students.aggregate([
+{
+    $count: "TotalStudents"
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        StudentCount: { $sum: 1 }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$city",
+        StudentCount: { $sum: 1 }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $match: {
+        gender: "Male"
+    }
+},
+{
+    $count: "MaleStudents"
+}
+]);
+
+db.students.aggregate([
+{
+    $match: {
+        gender: "Female"
+    }
+},
+{
+    $count: "FemaleStudents"
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: null,
+        AverageCGPA: { $avg: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        AverageCGPA: { $avg: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        AverageAge: { $avg: "$age" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$city",
+        AverageCGPA: { $avg: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: null,
+        AverageAge: { $avg: "$age" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: null,
+        TotalCGPA: { $sum: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: null,
+        TotalAge: { $sum: "$age" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        TotalCGPA: { $sum: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$city",
+        TotalAge: { $sum: "$age" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $match: {
+        department: "CSE"
+    }
+},
+{
+    $group: {
+        _id: null,
+        TotalCGPA: { $sum: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+  {
+    $group: {
+      _id: null,
+      HighestCGPA: { $max: "$cgpa" }
+    }
+  }
+])
+
+db.students.aggregate([
+  {
+    $group: {
+      _id: null,
+      HighestAGE: { $max: "$age" }
+    }
+  }
+])
+
+db.students.aggregate([
+  {
+    $group: {
+      _id: "department",
+      HighestCGPA: { $max: "$cgpa" }
+    }
+  }
+])
+
+db.students.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      HighestAGE: { $max: "$age" }
+    }
+  }
+])
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        AverageCGPA: { $avg: "$cgpa" }
+    }
+},
+{
+    $sort: {
+        AverageCGPA: -1
+    }
+},
+{
+    $limit: 1
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: null,
+        MinimumCGPA: { $min: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: null,
+        MinimumAge: { $min: "$age" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        MinimumCGPA: { $min: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$city",
+        MinimumAge: { $min: "$age" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$city",
+        AverageCGPA: { $avg: "$cgpa" }
+    }
+},
+{
+    $sort: {
+        AverageCGPA: 1
+    }
+},
+{
+    $limit: 1
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        StudentCount: { $sum: 1 }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$city",
+        StudentCount: { $sum: 1 }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$gender",
+        StudentCount: { $sum: 1 }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        AverageCGPA: { $avg: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$city",
+        AverageAge: { $avg: "$age" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $match: {
+        cgpa: { $gt: 8 }
+    }
+},
+{
+    $count: "StudentsWithCGPAGreaterThan8"
+}
+]);
+
+db.students.aggregate([
+{
+    $match: {
+        department: "CSE"
+    }
+},
+{
+    $group: {
+        _id: null,
+        AverageCGPA: { $avg: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $match: {
+        gender: "Female"
+    }
+},
+{
+    $count: "FemaleStudents"
+}
+]);
+
+db.students.aggregate([
+{
+    $match: {
+        gender: "Male"
+    }
+},
+{
+    $group: {
+        _id: null,
+        HighestCGPA: { $max: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $match: {
+        gender: "Female"
+    }
+},
+{
+    $group: {
+        _id: null,
+        LowestCGPA: { $min: "$cgpa" }
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        AverageCGPA: { $avg: "$cgpa" }
+    }
+},
+{
+    $sort: {
+        AverageCGPA: -1
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$city",
+        StudentCount: { $sum: 1 }
+    }
+},
+{
+    $sort: {
+        StudentCount: -1
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        MaximumCGPA: { $max: "$cgpa" }
+    }
+},
+{
+    $sort: {
+        MaximumCGPA: -1
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$city",
+        AverageAge: { $avg: "$age" }
+    }
+},
+{
+    $sort: {
+        AverageAge: -1
+    }
+}
+]);
+
+db.students.aggregate([
+{
+    $group: {
+        _id: "$department",
+        StudentCount: { $sum: 1 }
+    }
+},
+{
+    $sort: {
+        StudentCount: -1
+    }
+}
+]);
